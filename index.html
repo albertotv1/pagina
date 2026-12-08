@@ -1,0 +1,421 @@
+
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>CETIS 128 BIOEXPO</title>
+
+<style>
+
+/* DISEÑO GENERAL */
+* {
+    box-sizing: border-box;
+}
+
+body {
+    margin: 0;
+    font-family: Arial, sans-serif;
+    background: linear-gradient(135deg, #e8f5e9, #d7ccc8);
+}
+
+/* MARQUESINA */
+.marquesina {
+    background: rgba(222, 184, 135, 0.75);
+    color: white;
+    padding: 12px;
+    overflow: hidden;
+}
+
+.marquesina h3 {
+    white-space: nowrap;
+    animation: mover 12s linear infinite;
+}
+
+/* ANIMACIÓN CSS DE MOVIMIENTO */
+@keyframes mover {
+    from { transform: translateX(100%); }
+    to { transform: translateX(-100%); }
+}
+
+/* ENCABEZADO */
+header {
+    background: rgba(222, 184, 135, 0.75);
+    color: white;
+    text-align: center;
+    padding: 25px;
+    animation: aparecer 2s;
+    backdrop-filter: blur(8px);
+    position: relative;
+    min-height: 150px;
+}
+
+/* ANIMACIÓN CSS DE APARICIÓN */
+@keyframes aparecer {
+    from { opacity: 0; }
+    to { opacity: 1; }
+}
+
+/* LOGO DGETI */
+.logo {
+    position: absolute;
+    top: 15px;
+    left: 25px;
+    width: 90px;
+    height: 90px;
+    object-fit: contain;
+    opacity: 0.95;
+    transition: 0.5s;
+}
+
+.logo:hover {
+    opacity: 1;
+    transform: scale(1.08);
+}
+
+/* MENÚ HORIZONTAL */
+nav {
+    background: rgba(160, 120, 80, 0.75);
+    padding: 15px;
+    text-align: center;
+    backdrop-filter: blur(8px);
+}
+
+nav a {
+    color: white;
+    text-decoration: none;
+    margin: 15px;
+    transition: 0.5s;
+    font-weight: bold;
+}
+
+nav a:hover {
+    color: yellow;
+    opacity: 0.7;
+}
+
+/* MENÚ VERTICAL */
+.menu {
+    background: rgba(222, 184, 135, 0.65);
+    width: 180px;
+    float: left;
+    padding: 10px;
+    border-radius: 0 15px 15px 0;
+    backdrop-filter: blur(10px);
+}
+
+.menu a {
+    display: block;
+    color: white;
+    padding: 12px;
+    text-decoration: none;
+    transition: 0.4s;
+}
+
+.menu a:hover {
+    background: rgba(139, 90, 43, 0.6);
+    border-radius: 8px;
+    opacity: 0.8;
+}
+
+/* CONTENIDO */
+.contenido {
+    margin-left: 210px;
+    padding: 20px;
+}
+
+/* MARCOS, TRANSPARENCIA Y OPACIDAD */
+.marco {
+    background: rgba(255, 255, 255, 0.65);
+    border: 2px solid rgba(222, 184, 135, 0.8);
+    border-radius: 15px;
+    padding: 20px;
+    margin: 15px;
+    opacity: 0.88;
+    transition: 0.5s;
+    backdrop-filter: blur(10px);
+    box-shadow: 0 5px 15px rgba(0,0,0,0.12);
+}
+
+.marco:hover {
+    opacity: 1;
+    transform: scale(1.02);
+    background: rgba(255, 255, 255, 0.85);
+}
+
+/* GALERÍA DE IMÁGENES */
+.galeria img {
+    width: 200px;
+    height: 140px;
+    object-fit: cover;
+    border: 3px solid rgb(212, 129, 21);
+    border-radius: 10px;
+    margin: 10px;
+    opacity: 0.8;
+    transition: 0.5s;
+}
+
+.galeria img:hover {
+    transform: scale(1.1);
+    opacity: 1;
+}
+
+/* FORMULARIO */
+form {
+    background: rgba(255, 255, 255, 0.65);
+    padding: 20px;
+    border-radius: 10px;
+    max-width: 400px;
+    backdrop-filter: blur(8px);
+}
+
+input, select, textarea {
+    width: 95%;
+    padding: 10px;
+    margin: 8px 0;
+    border: 1px solid burlywood;
+    border-radius: 6px;
+    background: rgba(255, 255, 255, 0.8);
+}
+
+/* BOTÓN */
+button {
+    background: rgba(119, 209, 96, 0.9);
+    color: white;
+    padding: 12px;
+    border: none;
+    border-radius: 6px;
+    cursor: pointer;
+    transition: 0.4s;
+}
+
+button:hover {
+    background: #26a746;
+    opacity: 0.8;
+    transform: scale(1.05);
+}
+
+/* AUDIO MP3 Y VIDEO */
+audio, video {
+    max-width: 100%;
+    border-radius: 10px;
+    opacity: 0.9;
+}
+
+/* DISEÑO RESPONSIVO */
+@media(max-width: 600px) {
+
+    .menu {
+        float: none;
+        width: auto;
+        border-radius: 10px;
+        margin: 10px;
+    }
+
+    .contenido {
+        margin-left: 0;
+        padding: 10px;
+    }
+
+    nav a {
+        display: block;
+        margin: 10px;
+    }
+
+    .galeria img {
+        width: 90%;
+    }
+
+    .logo {
+        width: 65px;
+        height: 65px;
+        top: 10px;
+        left: 10px;
+    }
+
+    header {
+        padding-top: 85px;
+    }
+}
+
+/* PIE DE PÁGINA */
+footer {
+    background: rgba(160, 120, 80, 0.8);
+    color: white;
+    text-align: center;
+    padding: 20px;
+    clear: both;
+    backdrop-filter: blur(8px);
+}
+
+</style>
+</head>
+
+<body>
+
+<!-- MARQUESINA -->
+<div class="marquesina">
+<h3>BIENVENIDOS A BIOEXPO DEL CETIS 128 - CIENCIA, NATURALEZA E INNOVACIÓN</h3>
+</div>
+
+<!-- ENCABEZADO -->
+<header>
+
+<img src="dgeti.png" alt="Logo DGETI" class="logo">
+
+<h2>BIOEXPO</h2>
+<p>México en 32 Colores: Un Viaje por Nuestra Cultura</p>
+<h3>CETIS 128 - NOGALES, SONORA</h3>
+<h1>Lopez Rivera Jorge Alberto</h1>
+
+</header>
+
+<!-- MENÚ HORIZONTAL Y ANCLAJES -->
+<nav>
+<a href="#inicio">Inicio</a>
+<a href="#informacion">Información</a>
+<a href="#galeria">Galería</a>
+<a href="#registro">Registro</a>
+</nav>
+
+<!-- MENÚ VERTICAL -->
+<div class="menu">
+<h3 style="color:white;">Menú</h3>
+<a href="#inicio">Inicio</a>
+<a href="#informacion">Información</a>
+<a href="#galeria">Galería</a>
+<a href="#registro">Registro</a>
+</div>
+
+<!-- CONTENIDO PRINCIPAL -->
+<div class="contenido">
+
+<!-- INICIO -->
+<section id="inicio" class="marco">
+<h2>Bienvenidos a BIOEXPO</h2>
+<p>
+La 20.ª Bio Expo Cultural Mexicana del CETis No. 128 en Nogales, Sonora,
+es un evento escolar donde los estudiantes representan la riqueza
+cultural de nuestro país.
+</p>
+</section>
+
+<!-- INFORMACIÓN -->
+<section id="informacion" class="marco">
+<h2>¿Qué es BIOEXPO?</h2>
+<p>
+Es un evento escolar tradicional donde los estudiantes representan
+las tradiciones, la historia y la riqueza cultural de distintos estados de México.
+</p>
+</section>
+
+<!-- DATOS -->
+<section id="proyectos" class="marco">
+<h2>Datos</h2>
+<ol>
+<li><h3>Baile Regional</h3></li>
+<li><h3>Comida típica</h3></li>
+<li><h3>Vestimenta típica</h3></li>
+<li><h3>Historia</h3></li>
+</ol>
+</section>
+
+<!-- GALERÍA DE IMÁGENES -->
+<section id="galeria" class="marco">
+<h2>Galería de BIOEXPO</h2>
+
+<div class="galeria">
+<img src="stand.jpeg" alt="Stand">
+<img src="vestimenta.jpeg" alt="Vestimenta típica">
+<img src="baile.jpeg" alt="Baile regional">
+</div>
+</section>
+
+<!-- AUDIO MP3 -->
+<section class="marco">
+<h2>Audio</h2>
+<p>Reproduce nuestro audio de BIOEXPO:</p>
+
+<audio controls>
+<source src="audio.mp3.mp3.mpeg" type="audio/mpeg">
+</audio>
+</section>
+
+<!-- VIDEO -->
+<section class="marco">
+<h2>Video de BIOEXPO</h2>
+
+<video width="300" controls>
+<source src="Video.mp4" type="video/mp4">
+</video>
+</section>
+
+<!-- FORMULARIO DE REGISTRO -->
+<section id="registro" class="marco">
+<h2>Registro de visitantes</h2>
+
+<form onsubmit="registrar(event)">
+
+<label>Nombre completo:</label>
+<input type="text" id="nombre" required>
+
+<label>Correo electrónico:</label>
+<input type="email" id="correo" required>
+
+<label>Teléfono:</label>
+
+<!-- MÁSCARA DE TELÉFONO -->
+<input type="text" id="telefono"
+maxlength="10"
+placeholder="10 dígitos"
+pattern="[0-9]{10}"
+title="Ingresa exactamente 10 números"
+required>
+
+<label>Área de interés:</label>
+<select id="area">
+<option>Historia</option>
+<option>Stand</option>
+<option>Vestimenta típica</option>
+<option>Comida típica</option>
+</select>
+
+<label>Comentarios:</label>
+<textarea placeholder="Escribe tus comentarios"></textarea>
+
+<button type="submit">Registrarse</button>
+
+</form>
+</section>
+
+</div>
+
+<!-- PIE DE PÁGINA -->
+<footer>
+<h3>CETIS 128 - BIOEXPO</h3>
+<p>Ciencia, creatividad e innovación</p>
+<p>Proyecto escolar de programación web</p>
+</footer>
+
+<script>
+
+// FUNCIÓN DE REGISTRO
+function registrar(event) {
+    event.preventDefault();
+
+    let nombre = document.getElementById("nombre").value;
+    let area = document.getElementById("area").value;
+
+    alert("Registro exitoso de: " + nombre +
+    "\nÁrea de interés: " + area);
+}
+
+// MÁSCARA: SOLO PERMITE NÚMEROS EN EL TELÉFONO
+document.getElementById("telefono").addEventListener("input", function() {
+    this.value = this.value.replace(/[^0-9]/g, "");
+});
+
+</script>
+
+</body>
+</html>
